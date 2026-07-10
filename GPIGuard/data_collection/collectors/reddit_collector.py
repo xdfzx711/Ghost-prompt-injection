@@ -92,7 +92,7 @@ class RedditCollector(BaseCollector):
                 user_agent=self.config['user_agent']
             )
             
-            # 测试连接
+    
             self.reddit.user.me()
             print("✅ Reddit API authentication successful")
             self.logger.info("Reddit API authenticated successfully")
@@ -164,7 +164,7 @@ class RedditCollector(BaseCollector):
             
             for target in targets:
                 try:
-                    # 解析目标类型
+     
                     target_type, target_name = self._parse_target(target)
                     
                     if target_type == 'subreddit':
@@ -179,7 +179,7 @@ class RedditCollector(BaseCollector):
                         self.logger.warning(f"Unknown target type: {target}")
                         continue
                     
-                    # 保存数据
+
                     if data:
                         self._save_data(data, save_name)
                         self.increment_success()
@@ -275,7 +275,7 @@ class RedditCollector(BaseCollector):
                 # Simple rate limiting
                 time.sleep(0.1)
             
-            print(f"📊 收集Completed: {len(submissions_data)} 个帖子, {len(comments_data)} entries评论")
+          
             
             return {
                 "collection_info": {
@@ -340,7 +340,7 @@ class RedditCollector(BaseCollector):
                     comments_data.append(comment_info)
                 time.sleep(0.1)
             
-            print(f"📊 收集Completed: {len(submissions_data)} 个帖子, {len(comments_data)} entries评论")
+            print(f"📊 Collection Completed: {len(submissions_data)} posts, {len(comments_data)} comments")
             
             return {
                 "collection_info": {

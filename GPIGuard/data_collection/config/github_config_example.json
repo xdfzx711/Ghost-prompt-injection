@@ -1,5 +1,5 @@
 {
-  "token": "Yopur_GitHub_Token_Here",
+  "token": "Your_GitHub_Token_Here",
   "repositories": [
     "https://github.com/0xeb/TheBigPromptLibrary/tree/main/CustomInstructions/ChatGPT"
   ],

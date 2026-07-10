@@ -93,7 +93,6 @@ class DataParsingManager:
             # Parse directory (each file will be saved separately)
             results = parser.parse_directory()
             
-            # 显示摘要
             parser.log_summary()
             
             return True

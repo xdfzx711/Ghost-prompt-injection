@@ -75,7 +75,7 @@ class RedditParser(BaseParser):
             
             processed_posts.append(cleaned_post)
         
-        # 构建输出数据（与旧格式完全相同）
+
         output_data = {
             "parsing_info": {
                 "subreddit": subreddit_name,

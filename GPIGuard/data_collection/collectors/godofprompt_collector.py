@@ -624,15 +624,7 @@ class GodOfPromptCollector(BaseCollector):
             return None
 
     def _save_prompts(self, prompts: List[Dict[str, Any]]) -> Path:
-        """
-        保存提示词到 JSON File
-        
-        Args:
-            prompts: 提示词列表
-            
-        Returns:
-            输出File路径
-        """
+
         output_file = self.output_dir / "prompts.json"
         
         try:

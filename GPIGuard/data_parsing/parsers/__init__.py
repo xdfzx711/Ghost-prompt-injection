@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-"""
-数据解析器集合
-"""
+
 
 from .json_parser import JSONParser
 from .csv_parser import CSVParser

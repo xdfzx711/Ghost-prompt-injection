@@ -242,7 +242,6 @@ class TwitterCollector(BaseCollector):
         print(f"🔍 Searching tweets: '{query}'")
         print(f"📊 Target count: {max_results} tweets")
         
-        # 根据数据源选择搜索方法
         if self.data_source == "snscrape":
             return self._search_tweets_snscrape(query, max_results)
         elif self.data_source == "api":
@@ -363,7 +362,7 @@ class TwitterCollector(BaseCollector):
         try:
             response = self.client.search_recent_tweets(
                 query=query,
-                max_results=min(max_results, 100),  # API限制
+                max_results=min(max_results, 100),  
                 tweet_fields=['created_at', 'author_id', 'lang', 'public_metrics', 'source'],
                 user_fields=['username', 'name', 'verified']
             )

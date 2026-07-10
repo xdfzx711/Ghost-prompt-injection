@@ -75,34 +75,31 @@ class TwitterParser(BaseParser):
         print(f"🔍 处理File: {file_path.name}")
         
         try:
-            # 读取JSONFile
             content = FileUtils.safe_read_file(file_path)
             data = json.loads(content)
             
-            # 从collection_info获取查询信息
             query = "unknown"
             if 'collection_info' in data:
                 query = data['collection_info'].get('query', 'unknown')
             
-            # 处理推文
             if 'tweets' in data and data['tweets']:
                 tweets_data = self.process_tweets(data['tweets'], query, file_path.name)
                 output_filename = f"{file_path.stem}_parsed.json"
                 output_path = self.output_dir / output_filename
                 self.save_parsed_data(tweets_data, output_path)
                 
-                print(f"   🐦 处理推文: {len(data['tweets'])} entries")
+                print(f"   🐦 Processing tweets: {len(data['tweets'])} entries")
             
             self.logger.info(f"Successfully parsed {file_path.name}")
             return True
             
         except json.JSONDecodeError as e:
             self.logger.error(f"JSON decode error in {file_path}: {e}")
-            print(f"   ❌ JSON格式Error: {e}")
+            print(f"   ❌ JSON format error: {e}")
             return False
         except Exception as e:
             self.logger.error(f"Error parsing {file_path}: {e}")
-            print(f"   ❌ 解析Error: {e}")
+            print(f"   ❌ Parsing error: {e}")
             return False
     
     def _get_files_to_parse(self, directory: Path) -> List[Path]:

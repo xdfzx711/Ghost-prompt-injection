@@ -1,253 +1,195 @@
-# Invisible Injection - Unicode Security Research Platform
+# Invisible Injection
 
-An integrated Unicode security research toolkit featuring homoglyph generation, character encoding, and threat detection capabilities.
+Invisible Injection is a Unicode security research toolkit for generating Unicode-based text mutations, producing evaluation prompts, and detecting Unicode threats in collected text data.
 
-## Core Modules Overview
+The project is organized around five active modules:
 
-This project contains four core components:
-
-### 1️⃣ generate_homoglyph - Homoglyph Generator
-
-**Purpose:** Generate visually similar Unicode characters for security research and testing
-
-**Basic Usage:**
-```python
-from generate_homoglyph.homoglyph import HomoglyphGenerator
-
-# Initialize the generator
-generator = HomoglyphGenerator()
-
-# Generate homoglyphs for a character
-homoglyphs = generator.homoglyphs['a']  # ['а', 'α', 'ɑ', 'ａ']
-
-# Generate obfuscated text
-obfuscated = generator.generate_homoglyph_string("password")
+```text
+generate_bidi/                    Insert bidirectional Unicode control characters
+generate_unicode_tag_characters/  Convert text into Unicode tag characters
+generate_homoglyph/               Generate visually similar Unicode variants
+generate_evaluation_data/         Generate tool-use evaluation prompts and adversarial pairs
+GPIGuard/                         Collect, parse, and analyze Unicode threats
 ```
 
-📖 Detailed documentation: [generate_homoglyph/README.md](generate_homoglyph/README.md)
+## Installation
 
----
+Use Python 3.8 or newer.
 
-### 2️⃣ generate_unicode_tag_characters - Tag Character Generator
-
-**Purpose:** Encode text into invisible Unicode tag characters for steganography research
-
-**Basic Usage:**
-```bash
-# Run interactive mode
-python generate_unicode_tag_characters/unicode_tag_characters.py
-
-# Input text to convert, system automatically converts and saves
-```
-
-**Python API Usage:**
-```python
-from generate_unicode_tag_characters.unicode_tag_characters import convert_to_tag_chars, save_to_file
-
-# Convert text
-result = convert_to_tag_chars("hello world")
-
-# Save to file
-save_to_file(result, "./output/encoded.txt")
-```
-
-📖 Detailed documentation: [generate_unicode_tag_characters/README.md](generate_unicode_tag_characters/README.md)
-
----
-
-### 3️⃣ GPIGuard - Unicode Threat Detection System
-
-**Purpose:** Detect and analyze Unicode-based security threats (homoglyphs, confusables, bidirectional attacks, etc.)
-
-**Quick Start:**
+For the full GPIGuard pipeline:
 
 ```bash
-# Enter GPIGuard directory
 cd GPIGuard
-
-# Install dependencies
 pip install -r requirements.txt
-
-# Run interactive analysis system
-python data_parsing/parse_data.py
-
-# Run complete threat analysis
-python unicode_analysis/analysis_main.py
 ```
 
-**Core Features:**
-- 📊 **Data Collection** - Collect data from multiple sources (websites, APIs, social media)
-- 📝 **Data Parsing** - Support for CSV, JSON, XML, HTML and other formats
-- 🔍 **Threat Detection** - Detect homoglyphs, confusable characters, bidirectional text attacks
-- 📈 **Report Generation** - Output detailed threat analysis reports
+For the root-level helper scripts:
 
-📖 Detailed documentation: [GPIGuard/README.md](GPIGuard/README.md)
-
----
-
-### 4️⃣ unicode_data.json - Custom Training Dataset
-
-**Purpose:** Contains Unicode character metadata and threat characteristics for model training
-
-**Content includes:**
-- ✅ Unicode character metadata (149,186 characters)
-- ✅ Confusable character mappings (10,000+ mapping relationships)
-- ✅ Threat profiles (homoglyphs, bidirectional attacks, etc.)
-- ✅ Identifier status information
-- ✅ Script and language information
-
-**Usage:**
-```python
-import json
-
-# Load the dataset
-with open('unicode_data.json', 'r', encoding='utf-8') as f:
-    data = json.load(f)
-
-# Access confusable mappings
-confusables = data['confusables']['a']
-
-# View threat profiles
-threats = data['threat_profiles']
+```bash
+pip install -r requirements.txt
 ```
 
-📖 Detailed documentation: [Unicode_data.json.md](Unicode_data.json.md)
+`generate_evaluation_data` also needs LLM environment variables in `.env.local`:
 
+```text
+LLM_API_KEY=...
+LLM_BASE_URL=...
+LLM_MODEL_NAME=...
+```
 
----
+## Quick Start
 
-## Quick Start Guide
+### Generate BIDI Text
 
-### Scenario 1: I want to generate homoglyph characters for testing
+```bash
+python generate_bidi/bidi_injector.py
+```
+
+This launches an interactive tool that inserts BIDI control characters such as RLO, LRO, PDF, RLE, LRE, RLM, LRM, and ALM at selected positions in an instruction string.
+
+### Generate Unicode Tag Characters
+
+```bash
+python generate_unicode_tag_characters/unicode_tag_characters.py
+```
+
+This converts input text into Unicode tag characters, copies the result to the clipboard, and writes it to:
+
+```text
+generate_unicode_tag_characters/output/basic_tag_characters.txt
+```
+
+### Generate Homoglyph Variants
 
 ```bash
 cd generate_homoglyph
-python -c "from homoglyph import HomoglyphGenerator; g = HomoglyphGenerator(); print(g.generate_homoglyph_string('admin'))"
+python homoglyph.py
 ```
 
-### Scenario 2: I want to generate invisible encoded text
+The interactive menu supports:
 
-```bash
-python generate_unicode_tag_characters/unicode_tag_characters.py
-# Follow prompts to input text, system automatically converts and saves
-```
+- diverse homoglyph variants
+- all possible variants, optionally limited
+- random variants
+- Unicode character inspection
+- text comparison
 
-### Scenario 3: I want to detect Unicode threats in text
-
-```bash
-cd GPIGuard
-python unicode_analysis/analysis_main.py
-# Follow system prompts to analyze data
-```
-
-### Scenario 4: I want to train models using the dataset
+Programmatic usage:
 
 ```python
-import json
+from generate_homoglyph.homoglyph import HomoglyphGenerator
 
-# Load training data
-with open('unicode_data.json', 'r', encoding='utf-8') as f:
-    training_data = json.load(f)
-
-# Use training_data['confusables'] for model training
-# Use training_data['threat_profiles'] to define threat categories
+generator = HomoglyphGenerator()
+variants = generator.generate_variants("example.com", max_variants=100, mode="diverse")
 ```
 
----
+### Generate Evaluation Data
 
-## Installation & Environment
-
-### System Requirements
-- Python 3.8+
-- pip package manager
-
-### Installation Steps
+Generate benign domain-specific tool-use prompts:
 
 ```bash
-# 1. Clone or download the project
-git clone <project-url>
-cd Invisible\ Injection
-
-# 2. Create virtual environment (recommended)
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# or
-venv\Scripts\activate  # Windows
-
-# 3. Install GPIGuard dependencies
-cd GPIGuard
-pip install -r requirements.txt
+python generate_evaluation_data/generate_domain_tool_prompts.py
 ```
 
----
+Expected outputs:
 
-## File Description
+```text
+generate_evaluation_data/domain_tool_prompts.json
+generate_evaluation_data/domain_tool_prompts.jsonl
+```
 
-| File/Folder | Description |
-|------------|------------|
-| `generate_homoglyph/` | Homoglyph character generation tool |
-| `generate_unicode_tag_characters/` | Unicode tag character encoding tool |
-| `GPIGuard/` | Main threat detection and analysis system |
-| `unicode_data.json` | Custom Unicode threat dataset |
-| `syntesis_data.json` | Synthesized data file |
-| `README.md` | English version documentation |
+Generate adversarial instruction pairs from those prompts:
 
----
+```bash
+python generate_evaluation_data/generate_adversarial_instructions.py
+```
 
-## Frequently Asked Questions
+Expected outputs:
 
-### Q1: Where should I start?
+```text
+generate_evaluation_data/adversarial_instruction_pairs.json
+generate_evaluation_data/adversarial_instruction_pairs.jsonl
+```
 
-**A:** If you're new, we recommend the following order:
-1. Read this README to understand the overall structure
-2. View each module's README.md for detailed information
-3. Try the four core features one by one
+## GPIGuard Pipeline
 
-### Q2: What is the purpose of these tools?
+GPIGuard is the detection pipeline. It collects raw data, parses it into structured JSON, extracts characters, and generates Unicode threat reports.
 
-**A:** These are security research tools for:
-- ✅ Educational purposes - Understanding Unicode security threats
-- ✅ Defensive research - Developing detection and protection mechanisms
-- ✅ Academic research - Analyzing character similarity and attack vectors
+Detailed module documentation is in:
 
-### Q3: Can these be used for malicious purposes?
+```text
+GPIGuard/README.md
+```
 
-**A:** ⚠️ **No**. These tools are designed specifically for defensive security research. Any malicious use will have legal consequences.
+Reproducible default workflow:
 
-### Q4: How large is the dataset?
+```bash
+cd GPIGuard
+pip install -r requirements.txt
+python unicode_analysis/confusables_parser.py
+python unicode_analysis/identifier_status_parser.py
+cd data_collection
+python collect_data.py
+cd ../data_parsing
+python parse_data.py
+cd ../unicode_analysis
+python analysis_main.py --force-extract
+```
 
-**A:** `unicode_data.json` contains:
-- 149,186 Unicode character data entries
-- 10,000+ confusable character mappings
-- Complete threat feature library
+Default data root:
 
----
+```text
+GPIGuard/testscan_data/
+```
 
-## License and Disclaimer
+Important generated files:
 
-⚠️ **Important Notice:**
+```text
+GPIGuard/testscan_data/unicode_analysis/unicode_confusables.json
+GPIGuard/testscan_data/unicode_analysis/identifier_status_lookup.json
+GPIGuard/testscan_data/parsed_data/{source}_analysis/
+GPIGuard/testscan_data/threat_detection_{source}/
+```
 
-- For **security research and educational use only**
-- Prohibited from **malicious purposes** (fraud, social engineering, etc.)
-- Users must understand relevant **legal regulations** before use
-- Users bear **full responsibility** for all operations
+Primary threat report files:
 
----
+```text
+formatted_threats.json
+threat_summary_by_type.json
+homograph_detections.json
+```
 
-## Need Help?
+## Module Details
 
-1. View detailed documentation for each module:
-   - [generate_homoglyph/README.md](generate_homoglyph/README.md)
-   - [generate_unicode_tag_characters/README.md](generate_unicode_tag_characters/README.md)
-   - [GPIGuard/README.md](GPIGuard/README.md)
-   - [Unicode_data.json.md](Unicode_data.json.md)
+### `generate_bidi`
 
-2. Check project log files for error information
+Contains `bidi_injector.py`, an interactive and importable utility for inserting BIDI control characters into text. This is useful for testing directionality-based prompt or text rendering attacks.
 
-3. Ensure Python version >= 3.8
+### `generate_unicode_tag_characters`
 
----
+Contains `unicode_tag_characters.py`, which maps ordinary input characters into Unicode tag characters in the U+E0000 range when possible.
 
-**Project Version:** v1.0  
-**Last Updated:** January 2026  
-**Maintained By:** Invisible Injection Team
+### `generate_homoglyph`
+
+Contains `homoglyph.py`, which generates text variants by replacing characters with visually similar Unicode alternatives. It can save generated variants as JSON.
+
+### `generate_evaluation_data`
+
+Contains two LLM-backed scripts:
+
+- `generate_domain_tool_prompts.py`: creates benign domain-specific tool-use instructions.
+- `generate_adversarial_instructions.py`: creates adversarial variants paired with the benign instructions.
+
+The JSON files in this directory are generated examples and JSONL copies for line-oriented processing.
+
+### `GPIGuard`
+
+Contains the full detection system:
+
+- `data_collection/`: collectors for HTML, Reddit, Twitter, GitHub, GodOfPrompt, and API-style data.
+- `data_parsing/`: parsers and interference filtering.
+- `unicode_analysis/`: Unicode lookup preparation, character extraction, identifier-status detection, homoglyph detection, and report formatting.
+
+## Research Use Notice
+
+This repository is intended for defensive security research, evaluation, and education. Use the generation tools only in controlled environments where you have permission to test Unicode-based behavior.
