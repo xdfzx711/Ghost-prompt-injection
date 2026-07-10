@@ -1,0 +1,7 @@
+origin_data/
+parsed_data/
+
+__pycache__/
+*.py[cod]
+
+.env.local
