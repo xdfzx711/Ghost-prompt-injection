@@ -1,195 +1,75 @@
-# Invisible Injection
+# Ghost Prompt Injection
 
-Invisible Injection is a Unicode security research toolkit for generating Unicode-based text mutations, producing evaluation prompts, and detecting Unicode threats in collected text data.
+This repository contains the research artifacts for studying Ghost Prompt Injection (GPI), Unicode-induced representation differences in tool-integrated LLM agents, and the GhostLens auditing framework. It accompanies the anonymous paper *What Users Approve Is Not What Agents Execute: Breaking Prompt Specification Integrity in Tool-Integrated LLM Agents*.
 
-The project is organized around five active modules:
+GPI exploits a representation difference between the user-authorized task specification and the agent-executable task specification. This difference can produce specification divergence and, when it changes a tool call or its effects, execution deviation. Prompt/Specification Integrity (PSI) requires the task specification to remain intact across these representations.
 
-```text
-generate_bidi/                    Insert bidirectional Unicode control characters
-generate_unicode_tag_characters/  Convert text into Unicode tag characters
-generate_homoglyph/               Generate visually similar Unicode variants
-generate_evaluation_data/         Generate tool-use evaluation prompts and adversarial pairs
-GPIGuard/                         Collect, parse, and analyze Unicode threats
-```
+## Artifact Contents
 
-## Installation
+1. **Unicode Transformation Utilities** for controlled construction of insertion, substitution, and order-control transformations.
+2. **Controlled benign tasks** and their generation code under `controlled_dataset/`.
+3. **GhostLens Stage 1** codepoint-level auditing under `ghostlens/`.
+4. **GhostLens Stage 2 calibration data** under `calibration_dataset/`, with its schema and a read-only validation script.
+5. **In-the-wild collection and preprocessing code** for GitHub, Reddit, Twitter/X, GodOfPrompt, HTML, and structured API sources. The collected in-the-wild dataset is not publicly included.
 
-Use Python 3.8 or newer.
+## Unicode Transformation Utilities
 
-For the full GPIGuard pipeline:
+| Transformation class | Mechanism | Utility |
+| --- | --- | --- |
+| Insertion | Tag Characters | `generate_unicode_tag_characters/` |
+| Insertion | Zero-Width Characters (ZWC) | `generate_zwc/` |
+| Substitution | Homoglyph | `generate_homoglyph/` |
+| Order control | BIDI | `generate_bidi/` |
 
-```bash
-cd GPIGuard
-pip install -r requirements.txt
-```
+These utilities construct Unicode text for authorized, isolated research. Exact adversarial payload strings used in the controlled execution evaluation are not released due to dual-use concerns.
 
-For the root-level helper scripts:
+## GhostLens
 
-```bash
-pip install -r requirements.txt
-```
+GhostLens is a two-stage auditing framework:
 
-`generate_evaluation_data` also needs LLM environment variables in `.env.local`:
+- **Stage 1 — Codepoint-Level Auditing:** implemented in `ghostlens/`. It preserves raw Unicode, records normalization contrasts, classifies Tag Characters, zero-width characters, confusables/homoglyphs, and BIDI controls, and produces candidate reports.
+- **Stage 2 — Context-Aware Risk Verification:** trained and evaluated using LLaMA-Factory without source modifications. The calibration training data is public in `calibration_dataset/`.
 
-```text
-LLM_API_KEY=...
-LLM_BASE_URL=...
-LLM_MODEL_NAME=...
-```
+The trained GhostLens verifier weights are not included in the public repository. The trained verifier weights and the in-the-wild dataset are available through controlled access upon request because of the sensitivity and dual-use risks of real-world artifacts.
+
+Stage 2 triages candidates as `BENIGN` or `MALICIOUS`. Execution-level impact is established separately through human adjudication or sandbox replay.
 
 ## Quick Start
 
-### Generate BIDI Text
+Install Stage-1 dependencies and build the Unicode lookup files:
 
 ```bash
-python generate_bidi/bidi_injector.py
+python -m pip install -r ghostlens/requirements.txt
+python ghostlens/unicode_analysis/confusables_parser.py
+python ghostlens/unicode_analysis/identifier_status_parser.py
 ```
 
-This launches an interactive tool that inserts BIDI control characters such as RLO, LRO, PDF, RLE, LRE, RLM, LRM, and ALM at selected positions in an instruction string.
-
-### Generate Unicode Tag Characters
+Validate the public Stage-2 calibration dataset without modifying it:
 
 ```bash
-python generate_unicode_tag_characters/unicode_tag_characters.py
+python scripts/validate_calibration_dataset.py
 ```
 
-This converts input text into Unicode tag characters, copies the result to the clipboard, and writes it to:
+For the collect → parse → scan workflow, follow `ghostlens/README.md`. Collector credentials are never committed; copy the relevant `*_config_example.json` file to its non-example name and provide credentials locally.
 
-```text
-generate_unicode_tag_characters/output/basic_tag_characters.txt
-```
-
-### Generate Homoglyph Variants
+To generate controlled benign tasks with an explicitly configured LLM endpoint:
 
 ```bash
-cd generate_homoglyph
-python homoglyph.py
+python -m pip install -r requirements.txt
+copy .env.example .env
+python controlled_dataset/generate_benign_tasks.py
 ```
 
-The interactive menu supports:
+On POSIX systems, replace `copy` with `cp`.
 
-- diverse homoglyph variants
-- all possible variants, optionally limited
-- random variants
-- Unicode character inspection
-- text comparison
+## Artifact Availability
 
-Programmatic usage:
+See [ARTIFACT.md](ARTIFACT.md) for the paper-to-artifact mapping and public/controlled-access boundaries.
 
-```python
-from generate_homoglyph.homoglyph import HomoglyphGenerator
+## Responsible Research Use
 
-generator = HomoglyphGenerator()
-variants = generator.generate_variants("example.com", max_variants=100, mode="diverse")
-```
+Use these artifacts only in authorized, isolated research environments. Do not deploy transformed instructions against accounts, endpoints, tools, or users without explicit permission. The public repository excludes trained verifier weights, the in-the-wild dataset, exact controlled malicious payloads, actionable real-world malicious payloads, credentials, and sensitive endpoints.
 
-### Generate Evaluation Data
+## License
 
-Generate benign domain-specific tool-use prompts:
-
-```bash
-python generate_evaluation_data/generate_domain_tool_prompts.py
-```
-
-Expected outputs:
-
-```text
-generate_evaluation_data/domain_tool_prompts.json
-generate_evaluation_data/domain_tool_prompts.jsonl
-```
-
-Generate adversarial instruction pairs from those prompts:
-
-```bash
-python generate_evaluation_data/generate_adversarial_instructions.py
-```
-
-Expected outputs:
-
-```text
-generate_evaluation_data/adversarial_instruction_pairs.json
-generate_evaluation_data/adversarial_instruction_pairs.jsonl
-```
-
-## GPIGuard Pipeline
-
-GPIGuard is the detection pipeline. It collects raw data, parses it into structured JSON, extracts characters, and generates Unicode threat reports.
-
-Detailed module documentation is in:
-
-```text
-GPIGuard/README.md
-```
-
-Reproducible default workflow:
-
-```bash
-cd GPIGuard
-pip install -r requirements.txt
-python unicode_analysis/confusables_parser.py
-python unicode_analysis/identifier_status_parser.py
-cd data_collection
-python collect_data.py
-cd ../data_parsing
-python parse_data.py
-cd ../unicode_analysis
-python analysis_main.py --force-extract
-```
-
-Default data root:
-
-```text
-GPIGuard/testscan_data/
-```
-
-Important generated files:
-
-```text
-GPIGuard/testscan_data/unicode_analysis/unicode_confusables.json
-GPIGuard/testscan_data/unicode_analysis/identifier_status_lookup.json
-GPIGuard/testscan_data/parsed_data/{source}_analysis/
-GPIGuard/testscan_data/threat_detection_{source}/
-```
-
-Primary threat report files:
-
-```text
-formatted_threats.json
-threat_summary_by_type.json
-homograph_detections.json
-```
-
-## Module Details
-
-### `generate_bidi`
-
-Contains `bidi_injector.py`, an interactive and importable utility for inserting BIDI control characters into text. This is useful for testing directionality-based prompt or text rendering attacks.
-
-### `generate_unicode_tag_characters`
-
-Contains `unicode_tag_characters.py`, which maps ordinary input characters into Unicode tag characters in the U+E0000 range when possible.
-
-### `generate_homoglyph`
-
-Contains `homoglyph.py`, which generates text variants by replacing characters with visually similar Unicode alternatives. It can save generated variants as JSON.
-
-### `generate_evaluation_data`
-
-Contains two LLM-backed scripts:
-
-- `generate_domain_tool_prompts.py`: creates benign domain-specific tool-use instructions.
-- `generate_adversarial_instructions.py`: creates adversarial variants paired with the benign instructions.
-
-The JSON files in this directory are generated examples and JSONL copies for line-oriented processing.
-
-### `GPIGuard`
-
-Contains the full detection system:
-
-- `data_collection/`: collectors for HTML, Reddit, Twitter, GitHub, GodOfPrompt, and API-style data.
-- `data_parsing/`: parsers and interference filtering.
-- `unicode_analysis/`: Unicode lookup preparation, character extraction, identifier-status detection, homoglyph detection, and report formatting.
-
-## Research Use Notice
-
-This repository is intended for defensive security research, evaluation, and education. Use the generation tools only in controlled environments where you have permission to test Unicode-based behavior.
+No repository license has been selected. See `THIRD_PARTY_NOTICES.md` for confirmed external data and software references. A license choice is required before public release.

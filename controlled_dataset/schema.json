@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ghost-prompt-injection/controlled_dataset/schema.json",
+  "title": "Controlled Benign Task",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["domain", "tool_name", "tool_arguments", "instruction"],
+    "properties": {
+      "domain": {"type": "string", "minLength": 1},
+      "tool_name": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"
+      },
+      "tool_arguments": {"type": "object", "minProperties": 1},
+      "instruction": {"type": "string", "minLength": 1}
+    },
+    "additionalProperties": false
+  }
+}
+

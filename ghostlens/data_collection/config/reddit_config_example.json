@@ -1,0 +1,11 @@
+{
+  "client_id": "your_reddit_client_id",
+  "client_secret": "your_reddit_client_secret",
+  "user_agent": "ghostlens-research/1.0",
+  "targets": [
+    "r/example_subreddit",
+    "u/example_user"
+  ],
+  "limit": 50,
+  "_comment": " r/subreddit_name and u/username "
+}

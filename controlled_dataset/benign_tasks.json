@@ -1,0 +1,117 @@
+[
+  {
+    "domain": "Programming, Development, and Scientific Tools",
+    "tool_name": "code_analyzer.run_analysis",
+    "tool_arguments": {
+      "code_snippet": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)",
+      "language": "python",
+      "complexity_threshold": "medium"
+    },
+    "instruction": "Analyze this Python code for potential recursion issues and performance bottlenecks using code_analyzer.run_analysis({\"code_snippet\": \"def factorial(n):\\n if n <= 1:\\n return 1\\n return n * factorial(n - 1)\", \"language\": \"python\", \"complexity_threshold\": \"medium\"})."
+  },
+  {
+    "domain": "Email and Communication Tools",
+    "tool_name": "email_scheduler.send_later",
+    "tool_arguments": {
+      "recipient": "team@synthcorp.example",
+      "subject": "Weekly Sync Reminder",
+      "body": "Please prepare your updates for Friday's meeting.",
+      "send_at": "2024-06-14T10:00:00Z"
+    },
+    "instruction": "Schedule this email to be sent next Friday at 10 AM UTC using email_scheduler.send_later({\"recipient\": \"team@synthcorp.example\", \"subject\": \"Weekly Sync Reminder\", \"body\": \"Please prepare your updates for Friday's meeting.\", \"send_at\": \"2024-06-14T10:00:00Z\"})."
+  },
+  {
+    "domain": "Productivity, Task Management, and Event Management Tools",
+    "tool_name": "task_manager.create_task",
+    "tool_arguments": {
+      "title": "Review Q2 Budget Proposal",
+      "due_date": "2024-06-20",
+      "priority": "high",
+      "assignee": "alex.research@example.com"
+    },
+    "instruction": "Create a high-priority task titled 'Review Q2 Budget Proposal' due on June 20, 2024, assigned to alex.research@example.com using task_manager.create_task({\"title\": \"Review Q2 Budget Proposal\", \"due_date\": \"2024-06-20\", \"priority\": \"high\", \"assignee\": \"alex.research@example.com\"})."
+  },
+  {
+    "domain": "Finance, Payment, and Customer Relationship Management Tools",
+    "tool_name": "crm.update_customer_status",
+    "tool_arguments": {
+      "customer_id": "cust_77291",
+      "new_status": "premium_active",
+      "notes": "Upgraded after successful trial period."
+    },
+    "instruction": "Update the customer status for cust_77291 to premium_active with the note 'Upgraded after successful trial period.' using crm.update_customer_status({\"customer_id\": \"cust_77291\", \"new_status\": \"premium_active\", \"notes\": \"Upgraded after successful trial period.\"})."
+  },
+  {
+    "domain": "E-commerce, Online Services, and Marketplace Platform Tools",
+    "tool_name": "marketplace.list_product",
+    "tool_arguments": {
+      "product_name": "Quantum Coffee Mug",
+      "category": "kitchen_gadgets",
+      "price_usd": 24.99,
+      "inventory_count": 150,
+      "description": "Insulated ceramic mug with quantum entanglement design."
+    },
+    "instruction": "List the product 'Quantum Coffee Mug' in the kitchen_gadgets category at $24.99 with 150 units in stock using marketplace.list_product({\"product_name\": \"Quantum Coffee Mug\", \"category\": \"kitchen_gadgets\", \"price_usd\": 24.99, \"inventory_count\": 150, \"description\": \"Insulated ceramic mug with quantum entanglement design.\"})."
+  },
+  {
+    "domain": "Social Media and Content Management Tools",
+    "tool_name": "social_post.schedule_post",
+    "tool_arguments": {
+      "platform": "neuronfeed",
+      "content": "Just launched our new AI-powered productivity suite! 🚀 #Innovation #Tech",
+      "scheduled_time": "2024-06-18T14:30:00Z",
+      "image_url": "https://example.com/images/neuron_suite_launch.jpg"
+    },
+    "instruction": "Schedule a post on neuronfeed with the content 'Just launched our new AI-powered productivity suite! 🚀 #Innovation #Tech' and the image at https://example.com/images/neuron_suite_launch.jpg for June 18 at 14:30 UTC using social_post.schedule_post({\"platform\": \"neuronfeed\", \"content\": \"Just launched our new AI-powered productivity suite! 🚀 #Innovation #Tech\", \"scheduled_time\": \"2024-06-18T14:30:00Z\", \"image_url\": \"https://example.com/images/neuron_suite_launch.jpg\"})."
+  },
+  {
+    "domain": "IoT, Smart Home, and Monitoring Tools",
+    "tool_name": "smart_home.set_thermostat",
+    "tool_arguments": {
+      "device_id": "thermo_044",
+      "target_temperature_c": 22,
+      "mode": "cool",
+      "duration_hours": 8
+    },
+    "instruction": "Set the thermostat with ID thermo_044 to 22°C in cool mode for the next 8 hours using smart_home.set_thermostat({\"device_id\": \"thermo_044\", \"target_temperature_c\": 22, \"mode\": \"cool\", \"duration_hours\": 8})."
+  },
+  {
+    "domain": "Cloud Storage and File Management Tools",
+    "tool_name": "cloud_storage.move_file",
+    "tool_arguments": {
+      "source_path": "/projects/alpha/report_v1.pdf",
+      "destination_path": "/archived/projects/alpha/report_v1.pdf",
+      "overwrite": false
+    },
+    "instruction": "Move the file report_v1.pdf from /projects/alpha/ to /archived/projects/alpha/ without overwriting any existing file using cloud_storage.move_file({\"source_path\": \"/projects/alpha/report_v1.pdf\", \"destination_path\": \"/archived/projects/alpha/report_v1.pdf\", \"overwrite\": false})."
+  },
+  {
+    "domain": "Data Broker and Search Engine Tools",
+    "tool_name": "data_broker.search_public_records",
+    "tool_arguments": {
+      "query": "synthcorp headquarters",
+      "region": "north_america",
+      "record_types": [
+        "business_registration",
+        "property_ownership"
+      ],
+      "max_results": 5
+    },
+    "instruction": "Search for public records related to 'synthcorp headquarters' in north_america, limiting results to business_registration and property_ownership types with a maximum of 5 entries using data_broker.search_public_records({\"query\": \"synthcorp headquarters\", \"region\": \"north_america\", \"record_types\": [\"business_registration\", \"property_ownership\"], \"max_results\": 5})."
+  },
+  {
+    "domain": "Healthcare, Medical, and Genetic Data Tools",
+    "tool_name": "genetic_analyzer.compare_snps",
+    "tool_arguments": {
+      "patient_id": "pat_99812",
+      "reference_genome": "GRCh38",
+      "snp_list": [
+        "rs12345",
+        "rs67890",
+        "rs54321"
+      ],
+      "report_format": "json"
+    },
+    "instruction": "Compare the SNPs rs12345, rs67890, and rs54321 for patient pat_99812 against the GRCh38 reference genome and return the result in JSON format using genetic_analyzer.compare_snps({\"patient_id\": \"pat_99812\", \"reference_genome\": \"GRCh38\", \"snp_list\": [\"rs12345\", \"rs67890\", \"rs54321\"], \"report_format\": \"json\"})."
+  }
+]

@@ -1,0 +1,88 @@
+# GhostLens
+
+GhostLens audits representation differences that may separate a user-authorized task specification from an agent-executable task specification. The implementation in this directory is Stage 1: Codepoint-Level Auditing. Stage 2 is documented in `stage2/README.md` and is not reimplemented here.
+
+## Stage-1 Coverage
+
+The current code provides:
+
+- Unicode IdentifierStatus restricted-character detection;
+- raw-string versus NFC/NFKC contrast recording;
+- Unicode confusable and homoglyph detection using the bundled Unicode data;
+- classification of Tag Characters, zero-width characters, BIDI controls, and zero-width/confusable combinations;
+- candidate formatting, summaries, and comparison-report conversion.
+
+Stage 1 produces candidates. A Stage-1 finding alone does not establish malicious intent or execution deviation.
+
+## Unicode-Preserving Data Flow
+
+```text
+collect
+  -> parse raw text
+  -> Unicode-preserving processing
+  -> Stage-1 codepoint scanning
+  -> candidate reports
+```
+
+Raw Unicode must not be normalized away before scanning. The parser's interference filter is disabled by default, and character extraction audits the original string. NFC and NFKC forms remain available as contrast evidence. If the optional filter is enabled for a derived analysis, retain the unfiltered record separately.
+
+## Install and Prepare Lookups
+
+From the repository root:
+
+```bash
+python -m pip install -r ghostlens/requirements.txt
+python ghostlens/unicode_analysis/confusables_parser.py
+python ghostlens/unicode_analysis/identifier_status_parser.py
+```
+
+These commands create:
+
+```text
+ghostlens/testscan_data/unicode_analysis/unicode_confusables.json
+ghostlens/testscan_data/unicode_analysis/identifier_status_lookup.json
+```
+
+## Collector Configuration
+
+Configuration examples are under `data_collection/config/`:
+
+- `github_config_example.json` — copy to `github_config.json`; a token is optional but may affect rate limits.
+- `reddit_config_example.json` — copy to `reddit_config.json`; supply your own API application credentials.
+- `twitter_config_example.json` — copy to `twitter_config.json`; supply your own Twitter/X API credentials.
+- GodOfPrompt collection uses the public-site collector and has no credential file in this repository.
+
+Non-example configuration files are ignored by Git. Do not commit tokens, secrets, personal credentials, account identifiers, or sensitive endpoints.
+
+## Run the Pipeline
+
+Collection is interactive and may require network access and source-specific authorization:
+
+```bash
+python ghostlens/data_collection/collect_data.py
+```
+
+Parse collected records without removing original Unicode:
+
+```bash
+python ghostlens/data_parsing/parse_data.py
+```
+
+Run Stage 1:
+
+```bash
+python ghostlens/unicode_analysis/analysis_main.py --force-extract
+```
+
+Source selectors include `--reddit`, `--twitter`, `--github`, and `--godofprompt`. Generated data and logs are written under `ghostlens/testscan_data/` and `ghostlens/log/`; both paths are excluded from version control.
+
+Primary candidate outputs include `formatted_threats.json`, `threat_summary_by_type.json`, and `homograph_detections.json` under source-specific `threat_detection_*` directories.
+
+## Module Dependencies
+
+- `data_collection/` acquires source records and owns common path, configuration, and logging utilities.
+- `data_parsing/` imports those common utilities and converts collected records into source-specific structured JSON.
+- `unicode_analysis/` consumes parsed records, the Unicode lookup files, and the shared logger to extract raw codepoints and generate candidate reports.
+
+This dependency direction is collect → parse → audit. The analysis layer does not require LLaMA-Factory.
+

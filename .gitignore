@@ -1,7 +1,25 @@
-origin_data/
-parsed_data/
-
 __pycache__/
 *.py[cod]
+*.log
 
-.env.local
+.env
+.env.*
+!.env.example
+
+origin_data/
+parsed_data/
+ghostlens/testscan_data/
+ghostlens/log/
+
+ghostlens/data_collection/config/github_config.json
+ghostlens/data_collection/config/reddit_config.json
+ghostlens/data_collection/config/twitter_config.json
+ghostlens/data_collection/config/web_scraping_config.json
+
+.idea/
+.vscode/
+*.tmp
+*.swp
+
+# Local manuscript copy used during artifact preparation
+What Users Approve Is Not What Agents Execute.pdf
