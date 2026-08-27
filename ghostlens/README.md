@@ -1,6 +1,6 @@
 # GhostLens
 
-GhostLens audits representation differences that may separate a user-authorized task specification from an agent-executable task specification. The implementation in this directory is Stage 1: Codepoint-Level Auditing. Stage 2 is documented in `stage2/README.md` and is not reimplemented here.
+GhostLens audits Unicode-induced representation differences and identifies candidates that may lead to specification divergence between the user-authorized task specification and the agent-executable task specification. The implementation in this directory is Stage 1: Codepoint-Level Auditing. Stage 2 is documented in `stage2/README.md`.
 
 ## Stage-1 Coverage
 

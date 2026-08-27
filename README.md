@@ -88,4 +88,6 @@ Use these artifacts only in authorized, isolated research environments. Do not d
 
 ## License
 
-No repository license has been selected. See `THIRD_PARTY_NOTICES.md` for confirmed external data and software references. A license choice is required before public release.
+The original code in this repository is released under the MIT License. See `LICENSE` for details.
+
+Third-party data, software, and other materials remain subject to their respective licenses and terms. See `THIRD_PARTY_NOTICES.md` for details.

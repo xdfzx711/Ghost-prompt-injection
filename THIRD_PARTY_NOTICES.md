@@ -19,7 +19,6 @@ GhostLens Stage 2 used LLaMA-Factory as an external training and inference frame
 
 The repository depends on third-party Python packages listed in `requirements.txt` and `ghostlens/requirements.txt`. Package code is not vendored here; users should review the license and terms of each installed version in its upstream distribution.
 
-## Repository License Status
+## Repository License
 
-No license file or confirmed repository-wide license selection was found during artifact preparation. The authors must select and add an appropriate license before public release.
-
+Original code in this repository is licensed under the MIT License as described in the root `LICENSE` file. Third-party materials identified in this document remain subject to their respective upstream licenses and terms.
