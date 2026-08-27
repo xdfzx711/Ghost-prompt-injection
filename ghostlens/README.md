@@ -24,7 +24,9 @@ collect
   -> candidate reports
 ```
 
-Raw Unicode must not be normalized away before scanning. The parser's interference filter is disabled by default, and character extraction audits the original string. NFC and NFKC forms remain available as contrast evidence. If the optional filter is enabled for a derived analysis, retain the unfiltered record separately.
+Raw Unicode must not be normalized away before scanning. Character extraction audits the original string supplied to Stage 1, while retaining NFC and NFKC forms as contrast evidence; it does not replace that string with a normalized form.
+
+Filtering behavior is configured separately from normalization. Although `BaseParser` defaults to disabling the interference filter, the GitHub, Reddit, Twitter/X, GodOfPrompt, and HTML source-specific parsers enable it by default, and the interactive parsing pipeline instantiates those source-specific defaults. Because filtering may remove security-relevant characters before Stage 1 receives the parsed text, Unicode-preserving analysis should retain the raw collected record and explicitly disable the interference filter when an unfiltered parsed representation is required.
 
 ## Install and Prepare Lookups
 
@@ -85,4 +87,3 @@ Primary candidate outputs include `formatted_threats.json`, `threat_summary_by_t
 - `unicode_analysis/` consumes parsed records, the Unicode lookup files, and the shared logger to extract raw codepoints and generate candidate reports.
 
 This dependency direction is collect → parse → audit. The analysis layer does not require LLaMA-Factory.
-

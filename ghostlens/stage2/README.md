@@ -10,10 +10,10 @@ Stage 2 is used for candidate triage. A `MALICIOUS` classification does not by i
 ## Public Stage-2 Artifacts
 
 - calibration training dataset: `../../calibration_dataset/unicode_en.json`;
-- canonical calibration schema: `../../calibration_dataset/schema.json`;
-- schema reference: `data_schema.json`;
 - non-mutating dataset validator: `../../scripts/validate_calibration_dataset.py`;
 - verifier input/output documentation in this file.
+
+The current workspace includes `data_schema.json`, but its reference target, `../../calibration_dataset/schema.json`, is not present. It is therefore not listed above as an available public schema. The authors must supply the canonical schema or remove the unresolved reference before artifact freeze.
 
 ## Calibration Format
 
@@ -34,4 +34,3 @@ Exact training configuration files were not found in the current artifact worksp
 ## Not Publicly Included
 
 The trained verifier weights are not included in this public repository. The trained verifier weights and the in-the-wild dataset are available through controlled access upon request because of the sensitivity and dual-use risks of real-world artifacts.
-
