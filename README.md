@@ -2,15 +2,17 @@
 
 This repository contains the research artifacts for studying Ghost Prompt Injection (GPI), Unicode-induced representation differences in tool-integrated LLM agents, and the GhostLens auditing framework. It accompanies the anonymous paper *What Users Approve Is Not What Agents Execute: Breaking Prompt Specification Integrity in Tool-Integrated LLM Agents*.
 
-GPI exploits a representation difference between the user-authorized task specification and the agent-executable task specification. This difference can produce specification divergence and, when it changes a tool call or its effects, execution deviation. Prompt/Specification Integrity (PSI) requires the task specification to remain intact across these representations.
+Ghost Prompt Injection (GPI) exploits Unicode-induced representation differences between rendered text and the underlying machine-processed character sequence. When such differences affect task-relevant content, they can induce specification divergence between the user-authorized task specification and the agent-executable task specification. When that divergence propagates into tool arguments or external actions, it becomes an execution deviation.
+
+Prompt/Specification Integrity (PSI) requires the user-authorized task specification and the agent-executable task specification to remain aligned on security-critical fields, including the goal, target, constraints, and key arguments.
 
 ## Artifact Contents
 
 1. **Unicode Transformation Utilities** for controlled construction of insertion, substitution, and order-control transformations.
-2. **Controlled benign tasks** and their generation code under `controlled_dataset/`.
+2. **Controlled-dataset construction code** under `controlled_dataset/`. Instantiated controlled task data is not publicly released.
 3. **GhostLens Stage 1** codepoint-level auditing under `ghostlens/`.
 4. **GhostLens Stage 2 calibration data** under `calibration_dataset/`, with documentation and a read-only validation script.
-5. **In-the-wild collection and preprocessing code** for GitHub, Reddit, Twitter/X, GodOfPrompt, HTML, and structured API sources. The collected in-the-wild dataset is not publicly included.
+5. **In-the-wild collection, parsing, and privacy-cleaning code** for GitHub, Reddit, Twitter/X, GodOfPrompt, HTML, and structured API sources. The collected in-the-wild dataset is not publicly included.
 
 ## Unicode Transformation Utilities
 
@@ -42,14 +44,15 @@ The availability summary is maintained here; this repository does not use a sepa
 | --- | --- | --- |
 | GhostLens Stage 1 implementation | Public | `ghostlens/` |
 | GhostLens Stage 2 calibration data | Public | `calibration_dataset/` |
-| Stage-2 documentation | Public | `ghostlens/stage2/` |
-| Controlled benign tasks and generation code | Public | `controlled_dataset/` |
+| GhostLens Stage 2 documentation | Public | `ghostlens/stage2/` |
+| Controlled-dataset construction code | Public | `controlled_dataset/` |
 | Unicode transformation utilities | Public | `generate_unicode_tag_characters/`, `generate_zwc/`, `generate_homoglyph/`, `generate_bidi/` |
-| Data collection and parsing code | Public | `ghostlens/data_collection/`, `ghostlens/data_parsing/` |
+| Data collection / parsing code | Public | `ghostlens/data_collection/`, `ghostlens/data_parsing/` |
+| Privacy-cleaning code | Public | `ghostlens/data_cleaning/` |
 | Trained verifier weights | Controlled access upon request | Not included |
 | In-the-wild dataset | Controlled access upon request | Not included |
-| Exact controlled malicious payloads | Not publicly released | Not included |
-| Actionable real-world malicious payloads | Not publicly released | Not included |
+| Controlled attack dataset | Not publicly released | Not included |
+| Exact actionable malicious payloads | Not publicly released | Not included |
 
 ## Quick Start
 
@@ -67,7 +70,7 @@ Validate the public Stage-2 calibration dataset without modifying it:
 python scripts/validate_calibration_dataset.py
 ```
 
-For the collect → parse → scan workflow, follow `ghostlens/README.md`. Collector credentials are never committed; copy the relevant `*_config_example.json` file to its non-example name and provide credentials locally.
+For the collect → parse → filter/deduplicate → privacy-clean → scan workflow, follow `ghostlens/README.md`. Collector credentials are never committed; copy the relevant `*_config_example.json` file to its non-example name and provide credentials locally.
 
 To generate controlled benign tasks with an explicitly configured LLM endpoint:
 
@@ -81,7 +84,7 @@ On POSIX systems, replace `copy` with `cp`.
 
 ## Responsible Research Use
 
-Use these artifacts only in authorized, isolated research environments. Do not deploy transformed instructions against accounts, endpoints, tools, or users without explicit permission. The public repository excludes trained verifier weights, the in-the-wild dataset, exact controlled malicious payloads, actionable real-world malicious payloads, credentials, and sensitive endpoints.
+Use these artifacts only in authorized, isolated research environments. Do not deploy transformed instructions against accounts, endpoints, tools, or users without explicit permission. The public repository excludes trained verifier weights, the in-the-wild dataset, instantiated controlled task data, exact controlled malicious payloads, actionable real-world malicious payloads, credentials, and sensitive endpoints.
 
 ## License
 

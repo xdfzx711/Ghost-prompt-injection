@@ -1,7 +1,0 @@
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "GhostLens Stage 2 Calibration Data Schema Reference",
-  "$comment": "The canonical schema is maintained with the public calibration dataset.",
-  "$ref": "../../calibration_dataset/schema.json"
-}
-

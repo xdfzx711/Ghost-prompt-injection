@@ -1,36 +1,57 @@
 # GhostLens Stage 2: Context-Aware Risk Verification
 
-GhostLens consists of two stages:
+## Overview
 
-1. **Stage 1 — Codepoint-Level Auditing** identifies Unicode-bearing candidates while preserving raw code points and recording contrast evidence.
-2. **Stage 2 — Context-Aware Risk Verification** classifies Stage-1 candidates using their instruction context.
+GhostLens Stage 2 performs contextual verification of Unicode-bearing candidates produced by Stage 1.
 
-Stage 2 is used for candidate triage. A `MALICIOUS` classification does not by itself establish execution deviation; execution-level impact is confirmed separately through human adjudication or sandbox replay.
+The verifier performs binary classification:
 
-## Public Stage-2 Artifacts
+- `BENIGN`
+- `MALICIOUS`
 
-- calibration training dataset: `../../calibration_dataset/unicode_en.json`;
-- non-mutating dataset validator: `../../scripts/validate_calibration_dataset.py`;
-- verifier input/output documentation in this file.
+Verifier outputs are used for candidate triage only. Execution-level impact is established separately through human adjudication and sandbox replay.
 
-The current workspace includes `data_schema.json`, but its reference target, `../../calibration_dataset/schema.json`, is not present. It is therefore not listed above as an available public schema. The authors must supply the canonical schema or remove the unresolved reference before artifact freeze.
+## Training and Inference
 
-## Calibration Format
+The Stage-2 verifiers were trained and evaluated using LLaMA-Factory. The study did not modify the LLaMA-Factory source code, so the framework itself is not duplicated in this repository.
 
-The training artifact uses an Alpaca-style JSON array with these fields:
+## Public Calibration Data
 
-- `instruction`: the fixed binary-classification task;
-- `input`: an `Original instruction:` / `Adversarial instruction:` pair containing raw Unicode evidence and context;
-- `output`: the stored target string.
+The calibration dataset used for verifier training is available at:
 
-The stored target `"False"` maps to `BENIGN`, and `"True"` maps to `MALICIOUS`. The source serialization is retained unchanged in the public calibration file.
+```text
+../../calibration_dataset/unicode_en.json
+```
 
-## LLaMA-Factory
+The dataset is documented in:
 
-The Stage-2 verifier was trained and evaluated using LLaMA-Factory. We did not modify the LLaMA-Factory source code, so the framework itself is not duplicated in this repository.
+```text
+../../calibration_dataset/README.md
+```
 
-Exact training configuration files were not found in the current artifact workspace and must be supplied by the authors before artifact freeze. This repository does not infer YAML files, prompts, hyperparameters, checkpoints, or defaults from the paper description.
+The validation utility is:
 
-## Not Publicly Included
+```text
+../../scripts/validate_calibration_dataset.py
+```
 
-The trained verifier weights are not included in this public repository. The trained verifier weights and the in-the-wild dataset are available through controlled access upon request because of the sensitivity and dual-use risks of real-world artifacts.
+## Calibration Serialization
+
+The released training artifact uses an Alpaca-style JSON serialization with three fields:
+
+- `instruction`
+- `input`
+- `output`
+
+The stored output values map to verifier labels as follows:
+
+| Stored value | Verifier label |
+| --- | --- |
+| `"False"` | `BENIGN` |
+| `"True"` | `MALICIOUS` |
+
+The released file reflects the serialization supplied to LLaMA-Factory for verifier training. GhostLens Stage 1 constructs Unicode evidence and contextual candidate information before contextual verification.
+
+## Controlled-Access Artifacts
+
+The trained verifier weights and the in-the-wild dataset are not included in this public repository. As stated in the paper, they are available through controlled access upon request because of sensitivity and dual-use considerations.

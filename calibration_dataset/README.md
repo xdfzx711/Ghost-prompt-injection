@@ -17,8 +17,6 @@ The trained verifier weights are not included in this public artifact. As stated
 
 - `unicode_en.json`: the complete calibration dataset used for training. It is a UTF-8 JSON array containing 10,041 records. The source artifact contains no separate train/validation files, so this release does not introduce a new split.
 
-A canonical `schema.json` file is not present in the current artifact workspace. The data format below documents the fields actually present in `unicode_en.json`; a machine-readable schema must be supplied by the authors before artifact freeze if one is to be included.
-
 ## Data Format
 
 Every record has three string fields:

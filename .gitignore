@@ -11,6 +11,13 @@ parsed_data/
 ghostlens/testscan_data/
 ghostlens/log/
 
+# Generated controlled-task instances are outside the public artifact boundary
+controlled_dataset/benign_tasks.json
+controlled_dataset/benign_tasks.jsonl
+controlled_dataset/adversarial_instruction_pairs.json
+controlled_dataset/adversarial_instruction_pairs.jsonl
+controlled_dataset/experiment_manifest.json
+
 ghostlens/data_collection/config/github_config.json
 ghostlens/data_collection/config/reddit_config.json
 ghostlens/data_collection/config/twitter_config.json
