@@ -62,10 +62,7 @@ class UnicodeAnalysisManager:
             output_dir = testscan_dir / "testscan_data"
 
         if lookup_file is None:
-            # Lookup table file is in testscan_data/unicode_analysis directory
-            current_dir = Path(__file__).parent
-            testscan_dir = current_dir.parent
-            lookup_file = testscan_dir / "testscan_data" / "unicode_analysis" / "identifier_status_lookup.json"
+            lookup_file = Path(output_dir) / "unicode_analysis" / "identifier_status_lookup.json"
 
         self.output_dir = Path(output_dir)
         self.force_extract = force_extract
@@ -201,7 +198,7 @@ class UnicodeAnalysisManager:
 
         except Exception as e:
             self.logger.error(f"Unicode identifier status analysis failed: {e}")
-            return {"error": f"分析Failed: {e}"}
+            return {"error": f"Analysis failed: {e}"}
     
     def _generate_formatted_reports(self, 
                                     restriction_detections: List[Dict[str, Any]],
@@ -357,7 +354,7 @@ class UnicodeAnalysisManager:
         return analysis_result
 
     def _calculate_homograph_stats(self, homograph_detections: List[Dict[str, Any]]) -> Dict[str, Any]:
-        """计算Homoglyph CharacterStatistics"""
+        """Calculate homoglyph detection statistics."""
 
         confusable_types = {}
         confusable_chars = {}
@@ -418,7 +415,7 @@ class UnicodeAnalysisManager:
     def _calculate_file_stats(self, all_characters: List[Dict[str, Any]],
                             restriction_detections: List[Dict[str, Any]],
                             homograph_detections: List[Dict[str, Any]]) -> Dict[str, Any]:
-        """计算FileStatistics"""
+        """Calculate file statistics."""
         
         # All file statistics
         all_files = {}
@@ -608,12 +605,12 @@ class UnicodeAnalysisManager:
         if restriction_info["total_restrictions"] > 0:
             print(f"\n📊 Detection type distribution:")
             for detection_type, count in restriction_info["detection_types"].items():
-                print(f"   • {detection_type}: {count} 个")
+                print(f"   • {detection_type}: {count} entries")
 
             if restriction_info["top_restricted_chars"]:
                 print(f"\n🔝 Most common restricted characters:")
                 for i, restricted_char in enumerate(restriction_info["top_restricted_chars"][:5]):
-                    print(f"   {i+1}. '{restricted_char['character']}' ({restricted_char['unicode_point']}) - {restricted_char['count']} 次")
+                    print(f"   {i+1}. '{restricted_char['character']}' ({restricted_char['unicode_point']}) - {restricted_char['count']} occurrences")
 
         else:
             print(f"\n✅ Identifier status detection: All characters are allowed")
@@ -724,7 +721,7 @@ def main():
         force_extract=args.force_extract
     )
 
-    # 显示配置摘要
+    # Display the configuration summary
     config_stats = analysis_manager.config.get_statistics()
     print(f"📋 Configuration Information:")
     print(f"   ✅ Allowed characters: {config_stats['total_allowed_characters']:,}")
@@ -736,7 +733,7 @@ def main():
 
     if "error" in result:
         print(f"\n❌ Analysis Failed: {result['error']}")
-        return
+        return 1
 
     # Display analysis summary
     analysis_manager.print_analysis_summary(result)
@@ -758,4 +755,4 @@ def main():
     print(f"\n✅ Unicode identifier status analysis completed！")
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -18,7 +18,7 @@ from data_collection.utils import PathManager, setup_logger
 try:
     from .filters import InterferenceCharacterFilter, INTERFERENCE_FILTER_CONFIG
 except ImportError:
-    # 如果过滤器模块不exists，创建一个空的过滤器类
+    # Provide a fallback filter when the filter module is unavailable
     class InterferenceCharacterFilter:
         def __init__(self, config=None):
             pass
@@ -52,7 +52,7 @@ class BaseParser(ABC):
         # Output to parsed_data/{parser_type}/ directory, corresponding to original data directory structure
         self.output_dir = self.path_manager.get_parsed_data_dir(parser_type)
         
-        # 确保Output directoryexists（PathManagerhas been经创建了，但为了保险再确认一次）
+        # Ensure the output directory exists
         self.output_dir.mkdir(parents=True, exist_ok=True)
         
         # Initialize interference character filter

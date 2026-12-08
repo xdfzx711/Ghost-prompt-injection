@@ -122,7 +122,10 @@ class ThreatFormatter:
                         "character": d.get("character", ""),
                         "unicode_point": d.get("unicode_point", ""),
                         "name": d.get("name", ""),
-                        "position": d.get("position_in_string", 0)
+                        "position": d.get(
+                            "position_in_string",
+                            d.get("source_info", {}).get("position_in_string", 0),
+                        )
                     }
                     for d in char_detections
                 ],

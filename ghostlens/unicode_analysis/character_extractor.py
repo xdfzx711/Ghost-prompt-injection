@@ -566,7 +566,7 @@ class CharacterExtractor:
                         )
 
             except Exception as e:
-                self.logger.error(f"处理HTMLFileFailed {html_file}: {e}")
+                self.logger.error(f"Failed to process HTML file {html_file}: {e}")
 
         return char_id_counter
 
@@ -681,10 +681,11 @@ class CharacterExtractor:
                 "source_info": {
                     "string_value": original_string,
                     "string_length": len(final_string),
-                    "file_path": file_info.get('relative_path', ''),
+                    "file_path": file_info.get('file_path', file_info.get('relative_path', '')),
                     "file_name": file_info.get('file_name', ''),
                     "source_type": source_type,
-                    "field_type": entry.get('field_type', 'unknown')
+                    "field_type": entry.get('field_type', 'text'),
+                    "context": entry.get('context', {})
                 },
                 "normalization_info": string_normalization_info
             }
@@ -881,7 +882,7 @@ class CharacterExtractor:
         for posts_file in reddit_dir.glob("*_posts_parsed.json"):
             char_id_counter = self._extract_from_reddit_posts(posts_file, all_characters, char_id_counter)
 
-        # 处理评论File
+        # Process comment files
         for comments_file in reddit_dir.glob("*_comments_parsed.json"):
             char_id_counter = self._extract_from_reddit_comments(comments_file, all_characters, char_id_counter)
 
@@ -1015,49 +1016,22 @@ class CharacterExtractor:
             return char_id_counter
 
     def _extract_characters_from_text(self, text: str, source_info: Dict, all_characters: List, char_id_counter: int) -> int:
-        """Extract characters from text (general method supporting multiple data sources)"""
+        """Extract raw codepoints and normalization evidence with source metadata."""
         source_type = source_info.get("source_type", "unknown")
-        content_type = source_info.get("content_type", f"{source_type}_content")
-        
-        for position, char in enumerate(text):
-            char_info = {
-                "char_id": f"{source_type}_{char_id_counter:06d}",
-                "character": char,
-                "unicode_point": f"U+{ord(char):04X}",
-                "position_in_string": position,
-                "source_info": {
-                    **source_info,
-                    "string_value": text,
-                    "string_length": len(text),
-                    "field_type": content_type
-                }
+        entry = {
+            "field_type": source_info.get("content_type", f"{source_type}_content"),
+            "context": source_info,
+        }
+        first_character = len(all_characters)
+        next_id = self._extract_characters_from_string(
+            text, entry, source_info, source_type, all_characters, char_id_counter
+        )
+        for character in all_characters[first_character:]:
+            character["source_info"] = {
+                **character["source_info"],
+                **source_info,
+                "string_value": text,
+                "string_length": len(text),
+                "field_type": entry["field_type"],
             }
-
-            all_characters.append(char_info)
-            char_id_counter += 1
-
-        return char_id_counter
-
-    def _extract_characters_from_string(self, string_value: str, entry: Dict, file_info: Dict, source_type: str, all_characters: List, char_id_counter: int) -> int:
-        """Extract characters from string (general method)"""
-        for position, char in enumerate(string_value):
-            char_info = {
-                "char_id": f"{source_type}_{char_id_counter:06d}",
-                "character": char,
-                "unicode_point": f"U+{ord(char):04X}",
-                "position_in_string": position,
-                "source_info": {
-                    "source_type": source_type,
-                    "field_type": entry.get('field_type', 'text'),
-                    "string_value": string_value,
-                    "string_length": len(string_value),
-                    "file_name": file_info.get('file_name', ''),
-                    "file_path": file_info.get('file_path', ''),
-                    "context": entry.get('context', {})
-                }
-            }
-
-            all_characters.append(char_info)
-            char_id_counter += 1
-
-        return char_id_counter
+        return next_id

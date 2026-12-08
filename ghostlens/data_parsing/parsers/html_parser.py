@@ -101,7 +101,7 @@ class HTMLParser(BaseParser):
     
     def _extract_basic(self, html_content: str, entries: List[Dict]):
         """Basic text extraction (compatible with old format)"""
-        # 移除script和style标签
+        # Remove script and style elements
         html_content = re.sub(r'<script[^>]*>.*?</script>', '', html_content, flags=re.DOTALL | re.IGNORECASE)
         html_content = re.sub(r'<style[^>]*>.*?</style>', '', html_content, flags=re.DOTALL | re.IGNORECASE)
         

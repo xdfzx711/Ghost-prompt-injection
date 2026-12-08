@@ -17,7 +17,7 @@ class ScrapingConfig:
         self.config_file = Path(config_file)
         self.logger = setup_logger('ScrapingConfig', console_output=False)
         
-        # 加载配置
+        # Load configuration
         self.config = self._load_config()
     
     def _load_config(self) -> Dict[str, Any]:

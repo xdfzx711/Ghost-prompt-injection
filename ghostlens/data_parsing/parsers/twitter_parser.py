@@ -72,7 +72,7 @@ class TwitterParser(BaseParser):
         Return boolean indicating success/failure
         """
         self.logger.info(f"Parsing Twitter file: {file_path}")
-        print(f"🔍 处理File: {file_path.name}")
+        print(f"🔍 Processing file: {file_path.name}")
         
         try:
             content = FileUtils.safe_read_file(file_path)

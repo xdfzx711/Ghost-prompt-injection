@@ -356,7 +356,7 @@ def main():
 
     print(f"Confusables file found: {confusables_file}")
     try:
-        # 解析并保存
+        # Parse and save the lookup data
         output_file = parser.parse_and_save(confusables_file)
 
         if output_file:

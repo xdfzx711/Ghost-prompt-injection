@@ -179,7 +179,7 @@ class GodOfPromptCollector(BaseCollector):
             self.end_collection()
             self.log_summary()
             
-            # 计算总大小
+            # Calculate the total size
             total_size = output_file.stat().st_size if output_file.exists() else 0
             
             print("\n" + "="*70)

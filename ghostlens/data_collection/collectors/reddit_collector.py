@@ -127,7 +127,7 @@ class RedditCollector(BaseCollector):
         self.start_collection()
         
         try:
-            # 认证
+            # Authenticate
             if not self._authenticate():
                 return {
                     'success': False,
@@ -157,7 +157,7 @@ class RedditCollector(BaseCollector):
                     'stats': self.get_stats()
                 }
             
-            # 收集数据
+            # Collect data
             print(f"\nStarting to collect {len(targets)} targets...")
             print(f"Output directory: {self.output_dir}")
             print("-" * 70)

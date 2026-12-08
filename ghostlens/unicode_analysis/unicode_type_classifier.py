@@ -93,8 +93,11 @@ class UnicodeTypeClassifier:
             with open(confusables_file, 'r', encoding='utf-8') as f:
                 confusables_data = json.load(f)
             
-            # confusables_data format: {"U+0430": {...}, ...}
-            self.confusables_chars = set(confusables_data.keys())
+            confusables_map = confusables_data.get(
+                "confusables_map",
+                confusables_data.get("latin_related_confusables", confusables_data),
+            )
+            self.confusables_chars = set(confusables_map.keys())
             
         except Exception as e:
             print(f"Warning: Failed to load confusables data: {e}")

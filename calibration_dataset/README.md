@@ -17,6 +17,8 @@ The trained verifier weights are not included in this public artifact. As stated
 
 - `unicode_en.json`: the complete calibration dataset used for training. It is a UTF-8 JSON array containing 10,041 records. The source artifact contains no separate train/validation files, so this release does not introduce a new split.
 
+The paper's §6.2.2 describes 9,900 base tasks. Unicode insertion and transformation of those tasks produced the 10,041 final calibration records released here. The corpus construction and use are described in §6.2.2, §7.2.2, §7.4, and Appendix C.5–C.6.
+
 ## Data Format
 
 Every record has three string fields:
