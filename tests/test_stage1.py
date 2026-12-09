@@ -104,6 +104,32 @@ class Stage1Tests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("Parsed data directory does not exist", result.stdout)
 
+    def test_invalid_lookup_stops_before_scanning(self):
+        for lookup_content in (None, "not JSON", "{}"):
+            with self.subTest(lookup_content=lookup_content), tempfile.TemporaryDirectory() as directory:
+                output = Path(directory)
+                source_dir = output / "parsed_data" / "json_analysis"
+                source_dir.mkdir(parents=True)
+                (source_dir / "sample_parsed.json").write_text(
+                    json.dumps({"file_info": {"file_name": "sample.json"},
+                                "text_entries": [{"value": "A\u200bB", "json_path": "text"}]}),
+                    encoding="utf-8",
+                )
+                if lookup_content is not None:
+                    lookup_dir = output / "unicode_analysis"
+                    lookup_dir.mkdir()
+                    (lookup_dir / "identifier_status_lookup.json").write_text(
+                        lookup_content, encoding="utf-8"
+                    )
+                result = subprocess.run(
+                    [sys.executable, "-X", "utf8", str(ROOT / "ghostlens/unicode_analysis/analysis_main.py"),
+                     "--json", "--force-extract", "--output-dir", str(output)],
+                    capture_output=True, text=True, encoding="utf-8", timeout=30,
+                )
+                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn("Invalid identifier status lookup", result.stdout)
+                self.assertFalse((output / "threat_detection_json/formatted_threats.json").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

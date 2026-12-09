@@ -134,6 +134,16 @@ class UnicodeAnalysisManager:
         if not parsed_data_dir.exists():
             self.logger.error(f"Parsed data directory does not exist: {parsed_data_dir}")
             return {"error": "Parsed data directory does not exist"}
+
+        lookup_validation = self.config.validate_lookup_table()
+        if not lookup_validation["is_valid"]:
+            error_message = (
+                "Invalid identifier status lookup: "
+                + "; ".join(lookup_validation["errors"])
+                + ". Generate the lookup with identifier_status_parser.py before scanning."
+            )
+            self.logger.error(error_message)
+            return {"error": error_message}
         
         start_time = time.time()
         
@@ -149,7 +159,7 @@ class UnicodeAnalysisManager:
 
                 # Provide detailed diagnostic information
                 diagnostic_info = self._diagnose_extraction_failure(parsed_data_dir)
-                error_message = f"No characters extracted。{diagnostic_info}"
+                error_message = f"No characters extracted. {diagnostic_info}"
 
                 self.logger.error(error_message)
                 return {"error": error_message}

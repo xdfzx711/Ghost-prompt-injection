@@ -1,95 +1,69 @@
-# Ghost Prompt Injection
+# 👻 Ghost Prompt Injection
 
 English | [简体中文](README.zh-CN.md)
 
-This repository contains the research artifacts accompanying *What Users Approve Is Not What Agents Execute: Breaking Prompt Specification Integrity in Tool-Integrated LLM Agents*, USENIX Security '27 paper #896.
+Research artifacts for **What Users Approve Is Not What Agents Execute: Breaking Prompt Specification Integrity in Tool-Integrated LLM Agents**, USENIX Security '27, paper #896.
 
-Ghost Prompt Injection (GPI) exploits Unicode-induced differences between rendered text and the underlying machine-processed character sequence. These differences can alter the task specification interpreted by an agent and propagate into tool arguments or external actions. Prompt/Specification Integrity (PSI) requires alignment between the user-authorized and agent-executable specifications on security-critical fields, including goals, targets, constraints, and key arguments.
+GPI studies how Unicode-induced differences between visible text and machine-processed input can change an agent's task interpretation and tool actions. **GhostLens** extracts Unicode candidates in Stage 1 and classifies them as `BENIGN` or `MALICIOUS` using context in Stage 2. Human review and sandbox replay establish execution-level impact.
 
-GhostLens audits these differences in two stages. Stage 1 extracts Unicode evidence and produces candidates. Stage 2 uses surrounding context to classify candidates as `BENIGN` or `MALICIOUS`. Execution-level impact is established through human adjudication and sandbox replay.
+## 📦 Included Materials
 
-## Repository and Version
+Section references correspond to the submitted paper.
 
-This artifact package contains the code, public calibration data, and documentation listed below. GitHub serves as the maintained code repository. The original anonymous link identifies the submission snapshot for comparison.
-
-| Resource | Reference |
-| --- | --- |
-| Maintained repository | [GitHub](https://github.com/xdfzx711/Ghost-prompt-injection) |
-| Original anonymous artifact | [Anonymous repository](https://anonymous.4open.science/r/Ghost-prompt-injection-3636/) |
-| Original submission version | `dd406a9dc0999e61959d9eb72a53950357fd2052` |
-
-This release is based on the original submission version and includes Stage 1 fixes, English message translations, updated documentation, and regression tests. The public calibration data are unchanged from the submission snapshot.
-
-## Materials Included in This Repository
-
-The following materials are included in this package. Section references refer to the submitted paper. Access arrangements for materials distributed separately are described below.
-
-| Material | Contents and location | Paper reference |
+| Material | Contents and documentation | Paper |
 | --- | --- | --- |
-| GhostLens Stage 1 | Codepoint extraction, identifier-status and confusable detection, Unicode-type classification, candidate-report generation, bundled Unicode 16.0.0 data, lookup-generation scripts, and documentation in [ghostlens/](ghostlens/) | §6, §7.4, Appendix C |
-| Stage 2 calibration data and documentation | 10,041 final calibration records produced by Unicode insertion and transformation of the 9,900 base tasks described in the paper. Includes format and label documentation in [calibration_dataset/](calibration_dataset/), a [validation script](scripts/validate_calibration_dataset.py), and [Stage 2 documentation](ghostlens/stage2/README.md) | §6.2.2, §7.2.2, §7.4, Appendix C.5–C.6 |
-| Collection and parsing code | Source-specific collection and parsing for GitHub, Reddit, Twitter/X, GodOfPrompt, HTML, and structured API sources in [data_collection/](ghostlens/data_collection/) and [data_parsing/](ghostlens/data_parsing/) | §7.2 |
-| Privacy-cleaning code | Metadata cleaning with preservation of security-relevant content strings in [data_cleaning/](ghostlens/data_cleaning/) | §7.2, Ethical Considerations |
-| Controlled-dataset construction code | Task-generation code and configuration instructions in [controlled_dataset/](controlled_dataset/) | §5, §7.2, Appendix B |
-| Unicode transformation utilities | Tag insertion in [generate_unicode_tag_characters/](generate_unicode_tag_characters/), zero-width insertion in [generate_zwc/](generate_zwc/), homoglyph substitution in [generate_homoglyph/](generate_homoglyph/), and BIDI order control in [generate_bidi/](generate_bidi/) | §4–5, Appendix A |
-| Usage and reproduction instructions | Installation and pipeline documentation, a manual observation protocol, and a configuration-record template in [experiments/](experiments/). The configuration CSV is a header-only template for recording experiment settings | §7.2–7.3 |
+| GhostLens Stage 1 | Unicode extraction, identifier-status and confusable detection, candidate reports, and Unicode 16.0.0 lookup data. [Pipeline guide](ghostlens/README.md) | §6, §7.4, Appendix C |
+| Stage 2 calibration data | **10,041 final records** derived from **9,900 base tasks** through Unicode insertion/transformation. [Data and labels](calibration_dataset/) · [Validation script](scripts/validate_calibration_dataset.py) · [Stage 2 guide](ghostlens/stage2/README.md) | §6.2.2, §7.2.2, §7.4, Appendix C.5–C.6 |
+| Data processing | [Collection](ghostlens/data_collection/), [parsing](ghostlens/data_parsing/), and [metadata privacy cleaning](ghostlens/data_cleaning/) | §7.2, Ethical Considerations |
+| Task construction | Task-generation code and configuration. [Guide](controlled_dataset/README.md) | §5, §7.2, Appendix B |
+| Unicode transformations | [Tag](generate_unicode_tag_characters/) · [ZWC](generate_zwc/) · [Homoglyph](generate_homoglyph/) · [BIDI](generate_bidi/) | §4–5, Appendix A |
+| Experiment guidance | [Manual observation protocol and configuration template](experiments/); the CSV is a header-only template | §7.2–7.3 |
 
-Stage 1 audits the original string supplied to it and records NFC/NFKC contrasts. Its candidates retain evidence for subsequent verification. Source-specific parser filtering settings affect which characters reach the scanner. The pipeline documentation explains how to retain raw collected records and configure parsing for Unicode-preserving analysis. [GhostLens documentation](ghostlens/README.md)
+Stage 1 preserves the supplied string and records NFC/NFKC contrasts. Source-specific parser filters can remove characters; retain raw records and disable interference filtering when unfiltered input is required. Stage 2 uses unmodified LLaMA-Factory; its weights are distributed separately.
 
-Stage 2 was trained and evaluated with LLaMA-Factory without modifying its source code. The repository includes the calibration data and Stage 2 documentation. The weights are covered by the access arrangements below.
+## 🚀 Quick Start
 
-## Additional Materials and Access
-
-| Material | Description and original submission scope | Access |
-| --- | --- | --- |
-| Trained verifier weights | Trained verifier adapters and associated configurations. The paper specified controlled access upon request; weights were excluded from the public snapshot | Distributed separately under controlled access. Contact Zhexuan Feng to request access |
-| In-the-wild dataset | Collected and processed records, candidate labels, and confirmed-sample mappings. The paper specified controlled access upon request; these data were excluded from the public snapshot | Distributed separately under controlled access. Contact Zhexuan Feng to request access |
-| Supplementary examples and experiment records | Supporting materials for the rebuttal, including baseline input examples and settings, per-task results, user-study records, detector comparisons, and audit documentation | Distributed separately from this code package. Contact Zhexuan Feng for the relevant files and their access arrangements |
-| Instantiated controlled attack dataset and exact actionable malicious payloads | Omitted from the public snapshot under the stated release scope | Omitted from the public package due to dual-use concerns, as described in the paper's Ethical Considerations |
-
-The controlled-access contact and approver is **Zhexuan Feng**, `zhexfeng@stu.xidian.edu.cn`.
-
-Requests should identify the required materials and describe the intended research use. Zhexuan Feng reviews requests and provides the applicable access arrangements. Controlled access to verifier weights and in-the-wild data follows the paper's statement concerning sensitivity and dual-use risks. Identifying information, credentials, sensitive endpoints, and actionable targets are excluded from the public package.
-
-## Quick Start
-
-Run the following commands from the repository root. Install Stage-1 dependencies and build the Unicode lookup files.
+Run from the repository root using **Python 3.10+**.
 
 ```bash
 python -m pip install -r ghostlens/requirements.txt
-python ghostlens/unicode_analysis/confusables_parser.py
-python ghostlens/unicode_analysis/identifier_status_parser.py
+python -X utf8 ghostlens/unicode_analysis/confusables_parser.py
+python -X utf8 ghostlens/unicode_analysis/identifier_status_parser.py
+python -X utf8 scripts/validate_calibration_dataset.py
+python -X utf8 -m unittest discover -s tests -v
 ```
 
-Validate the public Stage-2 calibration dataset using the read-only validation utility.
+The lookup scripts create files under `ghostlens/testscan_data/unicode_analysis/`. Tests use temporary sample data and require no model API or restricted dataset.
+
+Follow the [pipeline guide](ghostlens/README.md) to configure collectors and parse data, then scan:
 
 ```bash
-python scripts/validate_calibration_dataset.py
+python -X utf8 ghostlens/unicode_analysis/analysis_main.py --force-extract
 ```
 
-For collection, parsing, filtering and deduplication, privacy cleaning, and scanning, follow the pipeline documentation. Copy the relevant `*_config_example.json` file to its non-example name and configure credentials locally. [GhostLens pipeline instructions](ghostlens/README.md)
+For task generation, install `requirements.txt`, copy `.env.example` to `.env`, and set `LLM_API_KEY`, `LLM_BASE_URL`, and `LLM_MODEL_NAME`. See the [generation guide](controlled_dataset/README.md). Generating new tasks does not recreate the original instantiated dataset.
 
-To generate controlled benign tasks, install the dependencies and copy the environment template. On POSIX systems, use `cp` in place of `copy`.
+## 🔐 Additional Materials and Access
 
-```bash
-python -m pip install -r requirements.txt
-copy .env.example .env
-```
+| Material | Contents and access |
+| --- | --- |
+| Verifier weights | Trained adapters and configurations; controlled access upon request, as stated in the paper |
+| In-the-wild data | Raw and processed records, candidate labels, and confirmed-sample mappings; controlled access upon request, as stated in the paper |
+| Supplementary records | Baseline examples/settings, per-task results, user-study records, detector comparisons, and audit documentation; distributed separately |
+| Instantiated attack data and actionable payloads | Excluded from the public package under the release scope described in the paper's Ethical Considerations |
 
-Set `LLM_API_KEY`, `LLM_BASE_URL`, and `LLM_MODEL_NAME` in the local `.env` file for the intended LLM endpoint, then run the generator.
+**Contact and approver:** Zhexuan Feng — `zhexfeng@stu.xidian.edu.cn`. Specify the materials and intended research use when requesting access. Weights and in-the-wild data were excluded from the original public snapshot. Public materials exclude credentials, identifying metadata, sensitive endpoints, and actionable targets.
 
-```bash
-python controlled_dataset/generate_benign_tasks.py
-```
+## 🔗 Repository and Version
 
-Generation creates new task outputs. Reproducing the original instantiated task dataset requires the original generation environment and inputs. [Controlled-dataset documentation](controlled_dataset/README.md)
+[Maintained GitHub repository](https://github.com/xdfzx711/Ghost-prompt-injection) · [Original anonymous snapshot](https://anonymous.4open.science/r/Ghost-prompt-injection-3636/)
 
-## Research Use and Licenses
+Original submission commit: `dd406a9dc0999e61959d9eb72a53950357fd2052`. This release adds Stage 1 fixes, English message translations, documentation updates, and regression tests. Public calibration data are unchanged from that snapshot.
 
-Use these artifacts in authorized, isolated research environments. Experiments involving external accounts, endpoints, tools, or users require their explicit authorization. Keep credentials in local configuration files and follow the release scope described above when sharing generated data.
+## 📄 License and Research Use
 
-Original code is released under the MIT License. Third-party data, software, and other materials retain their applicable licenses and terms. [Repository license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+Original code: [MIT](LICENSE). Third-party materials retain their own terms; see [third-party notices](THIRD_PARTY_NOTICES.md). Bundled Unicode 16.0.0 data retain their [Unicode notices and terms](https://www.unicode.org/terms_of_use.html).
 
-The bundled `confusables.txt` and `IdentifierStatus.txt` files are Unicode Security Mechanisms data, version 16.0.0. Preserve their copyright and source notices when redistributing them. [Unicode terms](https://www.unicode.org/terms_of_use.html)
+The calibration corpus is based on Ruan et al.'s [ToolEmu](https://github.com/ryoungj/ToolEmu), whose repository uses [Apache-2.0](https://github.com/ryoungj/ToolEmu/blob/main/LICENSE). Artifact metadata do not identify the exact upstream revision.
 
-The paper describes constructing the calibration corpus from the ToolEmu tool-use benchmark by Ruan et al. The upstream repository uses the Apache-2.0 license. The artifact metadata do not identify the exact upstream revision used in the study. Reused third-party material remains subject to its applicable license and attribution requirements. [ToolEmu repository](https://github.com/ryoungj/ToolEmu) · [Upstream license](https://github.com/ryoungj/ToolEmu/blob/main/LICENSE)
+Use authorized, isolated research environments, keep credentials in local configuration, and respect the release scope when sharing generated data.
