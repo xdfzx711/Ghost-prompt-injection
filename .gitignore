@@ -30,3 +30,7 @@ ghostlens/data_collection/config/web_scraping_config.json
 
 # Local manuscript copy used during artifact preparation
 What Users Approve Is Not What Agents Execute.pdf
+
+# Keep the restricted dataset archive local
+/GhostPromptInjection-Restricted Datatset.zip
+/GhostPormpInjection-Public Artifacts.zip
