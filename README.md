@@ -19,7 +19,7 @@ Section references correspond to the submitted paper.
 | Unicode transformations | [Tag](generate_unicode_tag_characters/) · [ZWC](generate_zwc/) · [Homoglyph](generate_homoglyph/) · [BIDI](generate_bidi/) | §4–5, Appendix A |
 | Experiment guidance | [Manual observation protocol and configuration template](experiments/); the CSV is a header-only template | §7.2–7.3 |
 
-Stage 1 preserves the supplied string and records NFC/NFKC contrasts. Source-specific parser filters can remove characters; retain raw records and disable interference filtering when unfiltered input is required. Stage 2 uses unmodified LLaMA-Factory; its weights are distributed separately.
+Stage 1 extracts codepoints from the supplied string. Source-specific parser filters can remove characters; retain raw records and disable interference filtering when unfiltered input is required. Stage 2 uses unmodified LLaMA-Factory; its weights are distributed separately.
 
 ## 🚀 Quick Start
 
@@ -30,10 +30,9 @@ python -m pip install -r ghostlens/requirements.txt
 python -X utf8 ghostlens/unicode_analysis/confusables_parser.py
 python -X utf8 ghostlens/unicode_analysis/identifier_status_parser.py
 python -X utf8 scripts/validate_calibration_dataset.py
-python -X utf8 -m unittest discover -s tests -v
 ```
 
-The lookup scripts create files under `ghostlens/testscan_data/unicode_analysis/`. Tests use temporary sample data and require no model API or restricted dataset.
+The lookup scripts create files under `ghostlens/testscan_data/unicode_analysis/`. Generate both lookup files before scanning. Calibration-data validation requires no model API or restricted dataset.
 
 Follow the [pipeline guide](ghostlens/README.md) to configure collectors and parse data, then scan:
 
@@ -58,7 +57,7 @@ For task generation, install `requirements.txt`, copy `.env.example` to `.env`, 
 
 [Maintained GitHub repository](https://github.com/xdfzx711/Ghost-prompt-injection) · [Original anonymous snapshot](https://anonymous.4open.science/r/Ghost-prompt-injection-3636/)
 
-Original submission commit: `dd406a9dc0999e61959d9eb72a53950357fd2052`. This release adds Stage 1 fixes, English message translations, documentation updates, and regression tests. Public calibration data are unchanged from that snapshot.
+Original submission commit: `dd406a9dc0999e61959d9eb72a53950357fd2052`. The Stage 1 implementation retains the original submission behavior. Changes are limited to documentation and selected English message translations. Public calibration data are unchanged from that snapshot.
 
 ## 📄 License and Research Use
 

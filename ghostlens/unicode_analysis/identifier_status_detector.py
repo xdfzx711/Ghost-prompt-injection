@@ -143,7 +143,6 @@ class IdentifierStatusDetector:
             "category": char_category,
             "position_in_string": char_info.get("position_in_string", 0),
             "source_info": {
-                **source_info,
                 "string_value": source_info.get("string_value", ""),
                 "file_path": source_info.get("file_path", ""),
                 "file_name": source_info.get("file_name", ""),

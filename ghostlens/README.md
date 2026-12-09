@@ -7,7 +7,7 @@ GhostLens audits Unicode-induced representation differences and identifies candi
 The current code provides:
 
 - Unicode IdentifierStatus restricted-character detection;
-- raw-string versus NFC/NFKC contrast recording;
+- raw-string codepoint extraction;
 - Unicode confusable and homoglyph detection using the bundled Unicode data;
 - classification of Tag Characters, zero-width characters, BIDI controls, and zero-width/confusable combinations;
 - candidate formatting, summaries, and comparison-report conversion.
@@ -27,7 +27,7 @@ collect
 
 Deduplication is performed by source-specific collection or preprocessing logic where applicable. The metadata-level privacy-cleaning stage is implemented in `data_cleaning/`.
 
-Raw Unicode must not be normalized away before scanning. Character extraction audits the original string supplied to Stage 1, while retaining NFC and NFKC forms as contrast evidence; it does not replace that string with a normalized form.
+Raw Unicode must not be normalized away before scanning. Character extraction audits the original string supplied to Stage 1 without replacing it with a normalized form. The submission implementation does not consistently attach NFC/NFKC contrast metadata to extracted characters.
 
 Filtering behavior is configured separately from normalization. Although `BaseParser` defaults to disabling the interference filter, the GitHub, Reddit, Twitter/X, GodOfPrompt, and HTML source-specific parsers enable it by default, and the interactive parsing pipeline instantiates those source-specific defaults. Because filtering may remove security-relevant characters before Stage 1 receives the parsed text, Unicode-preserving analysis should retain the raw collected record and explicitly disable the interference filter when an unfiltered parsed representation is required.
 

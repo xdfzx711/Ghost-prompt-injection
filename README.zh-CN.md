@@ -19,7 +19,7 @@ GPI 研究可见文本与机器处理的输入之间由 Unicode 引起的差异�
 | Unicode 转换 | [Tag](generate_unicode_tag_characters/) · [ZWC](generate_zwc/) · [Homoglyph](generate_homoglyph/) · [BIDI](generate_bidi/) | §4–5、附录 A |
 | 实验说明 | [人工观察流程与配置模板](experiments/)；CSV 是仅含表头的模板 | §7.2–7.3 |
 
-Stage 1 保留传入的原始字符串，并记录 NFC/NFKC 差异。各数据源解析器的过滤功能可能删除字符；需要未过滤输入时，应保留原始记录并关闭干扰过滤。Stage 2 使用未修改的 LLaMA-Factory，权重单独分发。
+Stage 1 从传入的原始字符串提取码点。各数据源解析器的过滤功能可能删除字符；需要未过滤输入时，应保留原始记录并关闭干扰过滤。Stage 2 使用未修改的 LLaMA-Factory，权重单独分发。
 
 ## 🚀 快速开始
 
@@ -30,10 +30,9 @@ python -m pip install -r ghostlens/requirements.txt
 python -X utf8 ghostlens/unicode_analysis/confusables_parser.py
 python -X utf8 ghostlens/unicode_analysis/identifier_status_parser.py
 python -X utf8 scripts/validate_calibration_dataset.py
-python -X utf8 -m unittest discover -s tests -v
 ```
 
-查找表脚本在 `ghostlens/testscan_data/unicode_analysis/` 下生成文件。测试使用临时样例数据，无需模型 API 或受限数据集。
+查找表脚本在 `ghostlens/testscan_data/unicode_analysis/` 下生成文件，扫描前需生成两份查找表。校准数据校验无需模型 API 或受限数据集。
 
 按[流水线说明](ghostlens/README.md)配置采集器并解析数据后，执行扫描：
 
@@ -58,7 +57,7 @@ python -X utf8 ghostlens/unicode_analysis/analysis_main.py --force-extract
 
 [持续维护的 GitHub 仓库](https://github.com/xdfzx711/Ghost-prompt-injection) · [原投稿匿名快照](https://anonymous.4open.science/r/Ghost-prompt-injection-3636/)
 
-原投稿提交版本：`dd406a9dc0999e61959d9eb72a53950357fd2052`。本版本包含 Stage 1 修复、提示文字英文化、文档更新及回归测试；公开校准数据与原快照一致。
+原投稿提交版本：`dd406a9dc0999e61959d9eb72a53950357fd2052`。Stage 1 实现保留原投稿行为，仅更新文档及部分英文提示文字；公开校准数据与原快照一致。
 
 ## 📄 许可与研究使用
 
